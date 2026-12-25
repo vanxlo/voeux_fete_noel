@@ -170,9 +170,95 @@
   color: #f4cf83;
   font-style: italic;
 }
+
+.ouverture-noel {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #101a30;
+  color: #f4cf83;
+  pointer-events: none;
+  animation: ouvertureNoel 7s ease-in-out forwards;
+}
+
+.ouverture-noel span {
+  font-size: 48px;
+  text-shadow: 0 0 22px #f4cf83;
+}
+
+.ouverture-noel p {
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+@keyframes ouvertureNoel {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  80% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ouverture-noel {
+    display: none;
+  }
+}
+
+.fleur-noel {
+  animation: eclosion 1.5s ease-out both;
+}
+
+@keyframes eclosion {
+  from { opacity: 0; transform: scale(0.5); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.ouverture-noel small {
+  display: block;
+  margin: 10px auto 0;
+  max-width: 300px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.ouverture-noel p {
+  font-size: 21px;
+  line-height: 1.5;
+  max-width: 320px;
+  margin: 14px auto 0;
+  padding: 0 15px;
+}
+
+.ouverture-noel small {
+  display: block;
+  font-size: 16px;
+  margin-top: 12px;
+  color: #f7e7c4;
+}
   </style>
 </head>
 <body>
+  <div class="ouverture-noel" aria-hidden="true">
+  <span class="fleur-noel">🌸</span>
+  <p>
+    Même dans la nuit, une fleur peut éclore.
+    <small>Que l’espoir illumine ton chemin.</small>
+  </p>
+</div>
+
   <div id="sky" aria-hidden="true"></div>
   <main>
     <p class="eyebrow">Fêtes de fin d'année</p>
@@ -232,10 +318,10 @@
   <h2>Chère <span id="destinataire"></span>,</h2>
 
   <p>
-    En cette belle soirée de Noël, laissez-moi prendre un instant
+    En cette belle occasion de Noël, laissez-moi prendre un instant
     pour te dire combien notre amitié compte pour moi.
     Au fil du temps, tes émotions, ta bienveillance
-    et ta façon d’être ont faconné mes journées.
+    et ta façon d’être ont faconné mes pensées.
     Merci pour tes supports!
   </p>
 
@@ -266,7 +352,7 @@
     // ===== MODIFICATIONS PERSONNELLES =====
     const infos = {
       nom: "Yvena Sarah",
-      photo: "ma_photo.png",
+      photo: "ma_photo.jpeg",
       signature: "Anxlo",
       photoAuteur: "auteur.jpg"
     };
@@ -341,7 +427,7 @@
   const audioNoel = document.getElementById("audioNoel");
   const btnMusique = document.getElementById("btnMusique");
 
-  audioNoel.volume = 0.35;
+  audioNoel.volume = 0.10;
 
   btnMusique.addEventListener("click", async () => {
     if (audioNoel.paused) {
