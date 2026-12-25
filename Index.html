@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Une lumière pour 2027</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top, #254366, #101b35 50%, #070d1c);
+      color: #f7f2e8;
+      font-family: "Segoe UI", sans-serif;
+      text-align: center;
+    }
+    #sky {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .flake {
+      position: absolute;
+      top: -20px;
+      color: #fff;
+      animation: snowfall linear infinite;
+    }
+    @keyframes snowfall {
+      to { transform: translate(35px, 110vh); }
+    }
+    main {
+      position: relative;
+      max-width: 680px;
+      margin: auto;
+      padding: 32px 20px;
+    }
+    .eyebrow {
+      color: #e8c789;
+      letter-spacing: .22em;
+      font-size: .75rem;
+      text-transform: uppercase;
+    }
+    .tree {
+  display: block;
+  width: 150px;
+  max-width: 45%;
+  height: auto;
+  margin: 4px auto 0;
+  filter: drop-shadow(0 0 15px #64d5a333);
+}
+.musique {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+#btnMusique {
+  background: #142039;
+  color: #f4cf83;
+  border: 1px solid #f4cf83;
+  border-radius: 30px;
+  padding: 12px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #e6ac5166;
+  transition: box-shadow 0.3s ease;
+}
+
+#btnMusique:hover {
+  box-shadow: 0 0 25px #f4cf83;
+}
+    .light {
+      animation: blink 1.6s ease-in-out infinite alternate;
+    }
+    .light:nth-of-type(3n) { animation-delay: -.8s; }
+    .top-star {
+      transform-origin: 120px 28px;
+      animation: shine 2s ease-in-out infinite alternate;
+    }
+    @keyframes blink {
+      from { opacity: .35; }
+      to { opacity: 1; filter: drop-shadow(0 0 5px #ffe6a0); }
+    }
+    @keyframes shine {
+      to { transform: scale(1.12); filter: drop-shadow(0 0 9px gold); }
+    }
+    .portrait {
+  width: 180px;
+  aspect-ratio: 1;
+  margin: 6px auto 12px;
+  border: 2px solid #f4cf83;
+  padding: 5px;
+  border-radius: 50%;
+  box-shadow: 0 0 25px #e6ac5166;
+  transform: translateY(3px);
+}
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 50%;
+    }
+    h1, h2 { font-family: Georgia, serif; font-weight: normal; }
+    h1 { color: #f4cf83; font-size: clamp(2rem, 6vw, 3rem); margin: 12px 0; }
+    h2 { font-size: clamp(1.5rem, 5vw, 2.3rem); }
+    .intro, #message { line-height: 1.8; }
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: clamp(12px, 4vw, 32px);
+      margin: 18px 0 28px;
+    }
+    .countdown strong { display: block; font-size: 1.8rem; color: #f4cf83; }
+    button {
+      background: transparent;
+      color: #ffe2a5;
+      border: 1px solid #d6b477;
+      border-radius: 50px;
+      padding: 14px 24px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover, button:focus-visible { background: #f4cf83; color: #101b35; }
+    #message:not([hidden]) { animation: reveal 1s ease both; }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    footer { margin: 36px auto 0; color: #d9e1f0; }
+    .author {
+      width: 76px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #f4cf83;
+      margin-bottom: 8px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+      .flake { display: none; }
+    }
+    .journey {
+  max-width: 480px;
+  margin: 0 auto 28px;
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.8;
+  color: #f4cf83;
+  text-shadow: 0 0 12px #e6ac5144;
+  animation: reveal 2s ease both;
+}
+#message {
+  max-width: 520px;
+  margin: 25px auto;
+  padding: 28px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(244, 207, 131, .35);
+  border-radius: 20px;
+  font-family: Georgia, serif;
+  line-height: 1.9;
+  text-align: left;
+  color: #fff1d4;
+}
+
+#message h2 {
+  color: #f4cf83;
+  font-style: italic;
+}
+  </style>
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <main>
+    <p class="eyebrow">Fêtes de fin d'année</p>
+
+    <svg class="tree" viewBox="0 0 240 290" aria-hidden="true">
+      <rect x="106" y="240" width="28" height="40" rx="4" fill="#86573b"/>
+      <path d="M120 48 L52 135 H76 L25 202 H53 L12 253 H228
+               L187 202 H215 L164 135 H188 Z" fill="#176747"/>
+      <path d="M120 48 L120 253 H228 L187 202 H215 L164 135 H188 Z"
+            fill="#105238"/>
+      <g fill="none" stroke="#e9bb62" stroke-width="3" stroke-linecap="round">
+        <path d="M78 119 Q119 145 165 119"/>
+        <path d="M53 181 Q119 212 190 178"/>
+        <path d="M31 231 Q115 260 211 225"/>
+      </g>
+      <g id="ornaments"></g>
+      <path class="top-star" fill="#ffdb79"
+        d="M120 5 L127 20 L144 22 L131 34 L134 51 L120 42
+           L105 51 L108 34 L96 22 L113 20 Z"/>
+    </svg>
+
+    <div class="musique">
+  <button id="btnMusique" type="button" aria-pressed="false">
+    ▶ Musique de Noël
+  </button>
+
+  <audio id="audioNoel" src="noel.mp3" loop preload="metadata"></audio>
+</div>
+
+    <div class="portrait">
+      <img id="portrait" alt="Portrait de la destinataire">
+    </div>
+    <h1 id="prenom"></h1>
+    <h2>Une lumière pour 2027</h2>
+    <p class="intro">
+      Que cette fin d'année t'offre de beaux souvenirs,
+      et que la prochaine t'ouvre des chemins pleins d'espoir.
+    </p>
+
+    <p class="eyebrow" id="countLabel">Avant 2027</p>
+    <div class="countdown">
+      <div><strong id="days">00</strong>Jours</div>
+      <div><strong id="hours">00</strong>Heures</div>
+      <div><strong id="mins">00</strong>Min</div>
+      <div><strong id="secs">00</strong>Sec</div>
+    </div>
+
+     <p class="journey">
+      En route vers le 1er janvier 2027 à 00 h 00 —
+      chaque seconde nous rapproche d'un nouveau chapitre lumineux.
+    </p>
+
+    <button id="open" aria-expanded="false" aria-controls="message">
+      ✦ Découvrir mes vœux
+    </button>
+   <div id="message" hidden>
+  <h2>Chère <span id="destinataire"></span>,</h2>
+
+  <p>
+    En cette belle soirée de Noël, laissez-moi prendre un instant
+    pour te dire combien notre amitié compte pour moi.
+    Au fil du temps, tes émotions, ta bienveillance
+    et ta façon d’être ont faconné mes journées.
+    Merci pour tes supports!
+  </p>
+
+  <p>
+    Alors que l’année 2026 touche à sa fin, je souhaite
+    que pour l'année 2027, Dieu va t’ouvrir les portes de nouveaux horizons,
+    t’offrir la paix du cœur, une santé rayonnante et
+    le courage de réaliser tes plus beaux rêves.
+  </p>
+
+  <p>
+    Que chaque étoile de ce ciel te rappelle qu’il existe
+    encore de belles choses à espérer, et que chaque jour
+    à venir soit une nouvelle occasion de sourire.
+  </p>
+
+  <p style="color: #f4cf83; font-weight: bold;">
+    ✨ Joyeux Noël et merveilleuse année 2027 ! ✨
+  </p>
+</div>
+
+    <footer>
+      <img class="author" id="authorPhoto" alt="Portrait de l'auteur">
+      <div>Avec affection, <span id="signature"></span></div>
+    </footer>
+  </main>
+  <script>
+    // ===== MODIFICATIONS PERSONNELLES =====
+    const infos = {
+      nom: "Yvena Sarah",
+      photo: "ma_photo.png",
+      signature: "Anxlo",
+      photoAuteur: "auteur.jpg"
+    };
+    // =====================================
+
+    document.getElementById("prenom").textContent = infos.nom;
+    document.getElementById("destinataire").textContent = infos.nom;
+    document.getElementById("portrait").src = infos.photo;
+    document.getElementById("signature").textContent = infos.signature;
+    document.getElementById("authorPhoto").src = infos.photoAuteur;
+
+    const sky = document.getElementById("sky");
+    for (let i = 0; i < 45; i++) {
+      const s = document.createElement("span");
+      s.className = "flake";
+      s.textContent = i % 4 === 0 ? "❄" : "·";
+      s.style.left = Math.random() * 100 + "%";
+      s.style.fontSize = (10 + Math.random() * 14) + "px";
+      s.style.animationDuration = (6 + Math.random() * 9) + "s";
+      s.style.animationDelay = -Math.random() * 15 + "s";
+      sky.appendChild(s);
+    }
+
+    const lights = [
+      [90,115],[112,125],[137,126],[157,115],
+      [66,178],[91,190],[119,196],[151,190],[178,180],
+      [40,229],[70,240],[102,244],[137,243],[173,237],[203,226],
+      [120,78],[98,146],[144,155],[77,210],[160,216]
+    ];
+    const ornaments = document.getElementById("ornaments");
+    lights.forEach(([x, y], i) => {
+      const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c.setAttribute("cx", x);
+      c.setAttribute("cy", y);
+      c.setAttribute("r", i < 15 ? 4 : 6);
+      c.setAttribute("fill", ["#ffd46e", "#ff687e", "#8edaff"][i % 3]);
+      c.setAttribute("class", "light");
+      c.style.animationDelay = -(i % 5) * .3 + "s";
+      ornaments.appendChild(c);
+    });
+
+    const button = document.getElementById("open");
+    const message = document.getElementById("message");
+    button.addEventListener("click", () => {
+      message.hidden = !message.hidden;
+      button.setAttribute("aria-expanded", String(!message.hidden));
+      button.textContent = message.hidden
+        ? "✦ Découvrir mes vœux" : "Refermer le message";
+    });
+
+    const target = new Date("2027-01-01T00:00:00-05:00").getTime();
+    function updateCountdown() {
+      const seconds = Math.max(0, Math.ceil((target - Date.now()) / 1000));
+      const values = [
+        Math.floor(seconds / 86400),
+        Math.floor(seconds / 3600) % 24,
+        Math.floor(seconds / 60) % 60,
+        seconds % 60
+      ];
+      ["days", "hours", "mins", "secs"].forEach((id, i) => {
+        document.getElementById(id).textContent =
+          String(values[i]).padStart(2, "0");
+      });
+      if (seconds === 0) {
+        document.getElementById("countLabel").textContent = "Bienvenue en 2027 !";
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+  <script>
+  const audioNoel = document.getElementById("audioNoel");
+  const btnMusique = document.getElementById("btnMusique");
+
+  audioNoel.volume = 0.35;
+
+  btnMusique.addEventListener("click", async () => {
+    if (audioNoel.paused) {
+      try {
+        await audioNoel.play();
+      } catch (erreur) {
+        btnMusique.textContent = "Musique indisponible";
+      }
+    } else {
+      audioNoel.pause();
+    }
+  });
+
+  audioNoel.addEventListener("play", () => {
+    btnMusique.textContent = "⏸ Pause";
+    btnMusique.setAttribute("aria-pressed", "true");
+  });
+
+  audioNoel.addEventListener("pause", () => {
+    btnMusique.textContent = "▶ Musique de Noël";
+    btnMusique.setAttribute("aria-pressed", "false");
+  });
+</script>
+</body>
+</html>
